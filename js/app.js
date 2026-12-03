@@ -5,6 +5,30 @@ const botonAgregar = document.querySelector("#agregar");
 const listaTareas = document.querySelector("#lista-tareas");
 const mensajeError = document.querySelector("#error");
 
+const totalTareas = document.querySelector("#total");
+const tareasCompletadas = document.querySelector("#completadas");
+const tareasPendientes = document.querySelector("#pendientes");
+const barraProgreso = document.querySelector("#barra-progreso");
+const porcentaje = document.querySelector("#porcentaje");
+
+// actualizar contadores y progreso
+function actualizarProgreso() {
+    const tareas = listaTareas.querySelectorAll("li");
+
+    const total = tareas.length;
+    const completadas = listaTareas.querySelectorAll(".completada").length;
+    const pendientes = total - completadas;
+
+    const avance = total === 0 ? 0 : Math.round((completadas / total) * 100);
+
+    totalTareas.textContent = total;
+    tareasCompletadas.textContent = completadas;
+    tareasPendientes.textContent = pendientes;
+
+    barraProgreso.style.width = avance + "%";
+    porcentaje.textContent = avance + " % completado";
+}
+
 // funcion para agregar una tarea
 function agregarTarea() {
     const texto = entradaTarea.value.trim();
@@ -41,6 +65,8 @@ function agregarTarea() {
     // limpiar el campo y el mensaje
     entradaTarea.value = "";
     mensajeError.textContent = "";
+
+    actualizarProgreso();
 }
 
 // evento del boton agregar
@@ -61,11 +87,15 @@ listaTareas.addEventListener("click", function(evento) {
     if (boton.textContent === "Completar") {
         tarea.classList.add("completada");
         boton.disabled = true;
+
+         actualizarProgreso();
     }
 
     // eliminar tarea
     if (boton.textContent === "Eliminar") {
         tarea.remove();
+
+         actualizarProgreso();
     }
 
 });
