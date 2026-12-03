@@ -45,3 +45,27 @@ function agregarTarea() {
 
 // evento del boton agregar
 botonAgregar.addEventListener("click", agregarTarea);
+
+
+// eventos para completar y eliminar tareas
+listaTareas.addEventListener("click", function(evento) {
+
+    const boton = evento.target;
+    const tarea = boton.closest("li");
+
+    if (!tarea) {
+        return;
+    }
+
+    // completar tarea
+    if (boton.textContent === "Completar") {
+        tarea.classList.add("completada");
+        boton.disabled = true;
+    }
+
+    // eliminar tarea
+    if (boton.textContent === "Eliminar") {
+        tarea.remove();
+    }
+
+});
